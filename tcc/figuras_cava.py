@@ -24,6 +24,19 @@ SPECS_2_1 = [[{"colspan": 2}, None, {"colspan": 2}, None], [None, {"colspan": 2}
 POS_2_1 = [(1, 1), (1, 3), (2, 2)]
 L = ["A", "B", "C"]
 NOME = {l: f"Software {l}" for l in L}
+N_ANOS = 24
+# escala categórica: uma cor para cada ano de lavra (tab20 + 4 cores escuras da tab20b, do matplotlib)
+CORES_ANO = ["#1f77b4", "#aec7e8", "#ff7f0e", "#ffbb78", "#2ca02c", "#98df8a", "#d62728", "#ff9896",
+             "#9467bd", "#c5b0d5", "#8c564b", "#c49c94", "#e377c2", "#f7b6d2", "#7f7f7f", "#c7c7c7",
+             "#bcbd22", "#dbdb8d", "#17becf", "#9edae5", "#393b79", "#637939", "#8c6d31", "#843c39"]
+ESC_ANOS = [p for k in range(N_ANOS) for p in ([k / N_ANOS, CORES_ANO[k]], [(k + 1) / N_ANOS, CORES_ANO[k]])]
+
+
+def _eixo_anos(F=1):
+    """Barra de cores categórica: um bloco de cor por ano, com todos os anos indicados."""
+    return dict(colorscale=ESC_ANOS, cmin=0.5, cmax=N_ANOS + 0.5,
+                colorbar=dict(tickvals=list(range(1, N_ANOS + 1)), tickfont=dict(size=6.5 * F), ticks="",
+                              outlinewidth=0.5 * F))
 
 
 def _dpi_png(arq, dpi=DPI):
@@ -49,13 +62,13 @@ def _layout_base(fig, altura, l, r):
                                   bgcolor="rgba(0,0,0,0)", itemwidth=30, tracegroupgap=0))
 
 
-def _rodape_legenda(fig, altura, t, b, cb_titulo=None, legenda_px=30, cb_px=52):
+def _rodape_legenda(fig, altura, t, b, cb_titulo=None, legenda_px=30, cb_px=52, cb_len=0.5, x_tit=0.24):
     area = altura - t - b
     fig.update_layout(margin=dict(t=t, b=b), legend=dict(y=-legenda_px / area, yanchor="top"))
     if cb_titulo:
         fig.update_layout(coloraxis_colorbar=dict(orientation="h", x=0.5, xanchor="center", y=-cb_px / area,
-                                                  yanchor="top", ypad=0, len=0.5, thickness=7, title=dict(text="")))
-        fig.add_annotation(text=cb_titulo, xref="paper", yref="paper", x=0.24, y=-(cb_px + 3.5) / area,
+                                                  yanchor="top", ypad=0, len=cb_len, thickness=7, title=dict(text="")))
+        fig.add_annotation(text=cb_titulo, xref="paper", yref="paper", x=x_tit, y=-(cb_px + 3.5) / area,
                            xanchor="right", yanchor="middle", showarrow=False, font=dict(size=8))
 
 
@@ -148,9 +161,8 @@ def secoes(ctx, secao_y, pasta):
                                             showticklabels=k != 1,
                                             title=dict(text="" if k == 1 else "Cota (m)", font=dict(size=8), standoff=3))
         if tipo == "ano":
-            fig.update_layout(coloraxis=dict(colorscale="Viridis", cmin=1, cmax=24, colorbar=dict(
-                tickfont=dict(size=8), tickvals=[1, 4, 8, 12, 16, 20, 24])))
-            _rodape_legenda(fig, altura, 16, b, "Ano de lavra")
+            fig.update_layout(coloraxis=_eixo_anos())
+            _rodape_legenda(fig, altura, 16, b, "Ano de lavra", cb_len=0.8, x_tit=0.095)
         else:
             _rodape_legenda(fig, altura, 16, b)
             fig.update_layout(legend2=dict(orientation="h", x=0.5, xanchor="center", y=-46 / (altura - 16 - b),
@@ -247,11 +259,10 @@ def vista_3d(ctx, pasta):
     fig.update_layout(template="simple_white", width=W3, height=H3, separators=",.",
                       font=dict(family=FONTE, size=8 * F, color="#000000"), showlegend=False,
                       margin=dict(l=int(2 * F), r=int(2 * F), t=int(14 * F), b=int(34 * F)),
-                      coloraxis=dict(colorscale="Viridis", cmin=1, cmax=24, colorbar=dict(
-                          orientation="h", x=0.5, xanchor="center", y=-0.02, yanchor="top", len=0.5, thickness=7 * F,
-                          tickfont=dict(size=8 * F), title=dict(text=""), tickvals=[1, 4, 8, 12, 16, 20, 24],
-                          outlinewidth=F, ticklen=3 * F, tickwidth=F)))
-    fig.add_annotation(text="Ano de lavra", xref="paper", yref="paper", x=0.24, y=-0.02, xanchor="right", yanchor="top",
+                      coloraxis=_eixo_anos(F))
+    fig.update_layout(coloraxis_colorbar=dict(orientation="h", x=0.5, xanchor="center", y=-0.02, yanchor="top",
+                                              len=0.72, thickness=7 * F, title=dict(text="")))
+    fig.add_annotation(text="Ano de lavra", xref="paper", yref="paper", x=0.13, y=-0.02, xanchor="right", yanchor="top",
                        showarrow=False, font=dict(size=8 * F))
     for k in range(len(L)):
         nome = "scene" if k == 0 else f"scene{k + 1}"

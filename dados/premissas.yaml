@@ -1,0 +1,31 @@
+# Premissas do estudo (Tabelas 2 e 3 da monografia)
+
+economicas:
+  preco_cobre: 14000            # US$/t de Cu
+  custo_venda: 4000             # US$/t de Cu
+  custo_lavra: 5.0              # US$/t lavrada da cava
+  custo_processamento: 15.0     # US$/t, nominal
+  recuperacao_lavra: 0.95       # fator
+  diluicao: 1.05                # fator
+  custo_retomada: 1.25          # US$/t retomada da pilha (25% do custo de lavra)
+
+operacionais:
+  taxa_desconto: 0.10           # a.a., desconto no fim de cada ano
+  capacidade_usina: 8770000     # t/ano, direto da mina + retomada
+  capacidade_mina: 25000000     # t/ano, só lavra da cava
+  teor_min: 0.40                # % Cu na alimentação
+  teor_max: 0.60
+  avanco_vertical_max: 80       # m/ano por pushback (4 bancadas de 20 m)
+  angulo_talude: 45             # graus
+  pushbacks: 5
+
+grade:                          # modelo de blocos expandido (centros dos blocos)
+  tamanho: 20
+  x0: -810
+  y0: -1160
+  z0: 1740
+  nx: 79
+  ny: 101
+  nz: 44
+
+secao_y: 20                     # seção leste-oeste das Figuras 5 e 6

@@ -1,0 +1,4 @@
+software,massa_total_Mt,acima_equilibrio_Mt,restante_Mt,teor_medio_Cu_acima_equilibrio_pct,cota_fundo_m,profundidade_max_m,extensao_X_m,extensao_Y_m,folga_min_borda_modelo_expandido_m,avanco_max_alem_borda_original_m
+Software A,408.22768,211.81504,196.41264,0.5179693857433353,2150.0,440.0,1120.0,1180.0,180.0,120.0
+Software B,400.37376,201.3092,199.06456,0.5086083163611003,2250.0,340.0,1120.0,1180.0,180.0,120.0
+Software C,412.22672,211.5288,200.69792,0.5177159951741795,2150.0,440.0,1120.0,1180.0,180.0,120.0

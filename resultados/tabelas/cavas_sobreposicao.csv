@@ -1,0 +1,5 @@
+par,massa_em_comum_Mt,so_no_primeiro_Mt,so_no_segundo_Mt,comum_sobre_A_pct,comum_sobre_B_pct,comum_sobre_C_pct
+Software A x Software B,391.52584,16.70184,8.84792,,,
+Software A x Software C,402.71688,5.5108,9.50984,,,
+Software B x Software C,400.37376,0.0,11.85296,,,
+Comum aos três,391.52584,,,95.90869487340986,97.79008494462774,94.97827797285922
